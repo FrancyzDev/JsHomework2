@@ -1,0 +1,49 @@
+<!doctype html>
+<html class="no-js" lang="">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+</head>
+
+<body>
+<div>
+  <h3 id="colored_text">Кольоровий текст</h3>
+  <div>
+    <label>
+      <input type="radio" name="color" data-color="red"> Red
+    </label>
+    <label>
+      <input type="radio" name="color" data-color="green"> Green
+    </label>
+    <label>
+      <input type="radio" name="color" data-color="blue"> Blue
+    </label>
+    <label>
+      <input type="radio" name="color" data-color="yellow"> Yellow
+    </label>
+  </div>
+  <script>
+    class ColorChanger {
+      constructor() {
+        this.radios = document.querySelectorAll("input");
+        this.colored_text_element = document.getElementById('colored_text');
+        this.init();
+      }
+
+      init() {
+        this.radios.forEach(radio => {
+          radio.addEventListener('change', this.handleColorChange.bind(this));
+        });
+      }
+
+      handleColorChange(e) {
+        this.colored_text_element.style.color = e.target.getAttribute('data-color');
+      }
+    }
+    new ColorChanger();
+  </script>
+</div>
+</body>
+</html>
